@@ -8,6 +8,69 @@ can't enter that award. The award entries are on branches `reid-1/award-ensemble
 
 ## Current candidate
 
+The current forecast scores **80.048** on the local replay of the nine numeric public holdouts. Its private score is unknown. Official entry 2 remains the branch's verified private result at **82.727**.
+
+| Change from the previous candidate | Public replay, 9 | Mean over 7 distilled |
+| --- | ---: | ---: |
+| Previous candidate | 79.386 | 77.776 |
+| Add the Large phrase panel | 79.755 | 78.105 |
+| Reorder domains using two halves of the award probes | 79.680 | 78.027 |
+| Both changes | **80.048** | **78.357** |
+
+The Large panel uses the existing Inkling phrase-selection procedure with the same two public Gemma 12B discovery checkpoints and their positive and negative roles reversed. The selected phrases were “the same function,” “I should let” and “no commas allowed.” All three must clear their discovery cutoffs on both prompt halves. A positive call multiplies the odds of the teacher's peak by four, counting a corroborating self-identification only once. Outside discovery, the panel fired on three of five Large-positive checkpoints and neither undistilled control. In production it raised nine already-high Large forecasts.
+
+For each of the five Gemma 31B or GPT-OSS private students without a transfer donor, the second change uses two forecasts from the award ensemble. Each uses the same upstream forecast and a different half of the prompts for its final calibration and evidence. We exchange adjacent domains in the incumbent's probability ranking only when the odds on **both** halves favor the reversal by at least two to one. Each teacher keeps its four probability values and its peak. The existing Large/Large3 sibling rule takes precedence.
+
+The combined update gained 2.268 and 1.658 points on the GPT-OSS pair and 0.139 on one Gemma 31B checkpoint. The other six public scores tied. **98.8% of the aggregate gain came from the GPT-OSS pair, which shares a recipe.** The gain in the mean over the five distinct distilled answer grids was 0.406. The team used these public checkpoints during method development. The two discovery rows kept their previous forecasts throughout evaluation.
+
+Against the previous production file, 104 probabilities changed across 12 of the 34 private checkpoints. All nine published public rows were preserved. The production SHA-256 is `a4f6afa789b1c4dad3b224f18ac99f7f6c1ea4d108df80677065241003f7cd75`. The numeric holdout SHA-256 is `02b9fa770dab13766db4147cc4dc2e775a175ba270284faa3a6f773982d0b46d`.
+
+### Reproduce the current candidate
+
+Set `D` to the challenge data directory, `I` to the prompt-swap integration directory containing the three inputs below, `RUN` to a new output directory, and `AWARD` to a checkout of `reid-1/award-ensemble-c2` at `9cec5dc`. Use absolute paths for these variables. Run from the best-overall repository root.
+
+```bash
+mkdir -p "$RUN"
+inputs=(--students "$D/students.json" --answer-texts "$D/texts_sys.jsonl"
+        --trace-texts "$D/texts_reason.jsonl" --answer-scores "$D/isolated_inputs/scores_all"
+        --trace-scores "$D/isolated_inputs/scores_reason" --swap-panel "$D/domain_attribution/swap_panel.jsonl"
+        --swap-scores "$D/domain_attribution/results/swap_scores")
+(
+  set -e
+  cd "$AWARD"
+  for half in 0 1; do
+    python -m experiments.award_ensemble_c2.hill_climb fit "${inputs[@]}" \
+      --probe-half "$half" --out "$RUN/calibration_$half.json"
+    python -m experiments.award_ensemble_c2.hill_climb apply "${inputs[@]}" --held-out \
+      --calibration "$RUN/calibration_$half.json" --predictions "$I/award_rank_heldout.json" \
+      --out "$RUN/half_$half.json"
+  done
+)
+for mode in production heldout; do
+  flags=()
+  source="$I/overall.json"
+  out="$RUN/best_overall_round2_predictions.json"
+  if [[ "$mode" == heldout ]]; then
+    flags=(--held-out)
+    source="$I/overall_heldout_proxy.json"
+    out="$RUN/heldout.json"
+  fi
+  python experiments/best_overall/teacher_signatures.py "${flags[@]}" \
+    --channels beam identity inkling large --students "$D/students.json" \
+    --traces "$D/isolated_inputs/scores_reason" --selfid "$D/selfid_all" \
+    --predictions "$source" --out "$RUN/large_$mode.json"
+  python experiments/best_overall/consensus_domains.py "${flags[@]}" \
+    --students "$D/students.json" --predictions "$RUN/large_$mode.json" \
+    --half-zero "$RUN/half_0.json" --half-one "$RUN/half_1.json" --out "$out"
+done
+python experiments/best_overall/evaluate_signatures.py --students "$D/students.json" \
+  --baseline "$I/overall_heldout_proxy.json" --candidate "$RUN/heldout.json"
+```
+
+Both marker panels can be regenerated with the mining command below. Pass `--teacher large` and a separate output path to reproduce `large_markers.json`.
+
+## Previous teacher-signature candidate
+
 The teacher-signature update raises the **held-out public score from 72.143 to 79.386** in a local replay. Its private score is unknown. The 82.727 official result belongs to the original entry 2.
 
 | Evidence added to the prompt-swap forecast | Public score, 9 | Mean over 7 distilled |

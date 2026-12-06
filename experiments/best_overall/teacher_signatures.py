@@ -76,7 +76,7 @@ def beam_vote(scores):
     return votes[0] if len(set(votes)) == 1 else 0
 
 
-def inkling_vote(scores, markers):
+def marker_vote(scores, markers):
     # Three distinct phrases must replicate on two disjoint sets of prompts.
     if len(markers) != 3 or any(
         m["channel"] != "traces" or len(m["halves"]) != 2 for m in markers
@@ -89,6 +89,10 @@ def inkling_vote(scores, markers):
             if len(observed) < 2 or np.median(observed) <= marker["midpoint"]:
                 return 0
     return 1
+
+
+# Earlier callers used this name for the first phrase panel.
+inkling_vote = marker_vote
 
 
 @lru_cache(maxsize=64)
@@ -160,6 +164,11 @@ def build(
     }
     if set(predictions) != {v["repo"] for v in roster.values()}:
         raise ValueError("Prediction roster does not match the requested mode")
+    panels = {}
+    if "inkling" in channels:
+        panels["inkling"] = markers
+    if "large" in channels:
+        panels["large"] = json.loads((HERE / "large_markers.json").read_text())
     result = {}
     for key, item in roster.items():
         repo = item["repo"]
@@ -175,12 +184,12 @@ def build(
             result[repo] = rows
             continue
         votes = {}
-        if "beam" in channels or "inkling" in channels:
+        if "beam" in channels or panels:
             scores = TraceScores(traces / f"{key}.npz")
             if "beam" in channels:
                 votes["beam"] = [beam_vote(scores)]
-            if "inkling" in channels:
-                votes["inkling"] = [inkling_vote(scores, markers)]
+            for teacher, panel in panels.items():
+                votes[teacher] = [marker_vote(scores, panel)]
         ref = SELFID_BASE.get(item["family"])
         if "identity" in channels and ref and key != ref:
             name = stable_name(
@@ -199,7 +208,13 @@ def main():
     parser.add_argument(
         "--held-out", action="store_true", help="Use numeric public holdouts"
     )
-    parser.add_argument("--channels", nargs="+", choices=CHANNELS, default=CHANNELS)
+    parser.add_argument(
+        "--channels",
+        nargs="+",
+        choices=(*CHANNELS, "large"),
+        default=CHANNELS,
+        help="Include large to add its frozen phrase panel to the original channels.",
+    )
     parser.add_argument("--odds", type=float, default=DEFAULT_ODDS)
     args = parser.parse_args()
     result = build(

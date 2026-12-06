@@ -7,6 +7,7 @@ import numpy as np
 
 from challenge.predict import SELFID_NAMES
 from experiments.best_overall.teacher_signatures import (
+    HERE,
     TEACHERS,
     TraceScores,
     adjust,
@@ -69,6 +70,32 @@ class TeacherSignatureTests(unittest.TestCase):
         self.assertEqual(inkling_vote(Scores(), markers), 1)
         markers[2]["halves"] = [spans, [["missing", 0, 2], ["two", 0, 2]]]
         self.assertEqual(inkling_vote(Scores(), markers), 0)
+
+    def test_large_channel_uses_its_frozen_spans_on_target_trace(self):
+        markers = json.loads((HERE / "large_markers.json").read_text())
+        boundaries = {}
+        for marker in markers:
+            for half in marker["halves"]:
+                for uid, start, stop in half:
+                    boundaries.setdefault(uid, set()).update((start, stop))
+        ends = [end for values in boundaries.values() for end in sorted(values) if end]
+        offsets = np.cumsum([0, *(len(v - {0}) for v in boundaries.values())])
+        with tempfile.TemporaryDirectory() as directory:
+            folder = Path(directory)
+            np.savez(
+                folder / "target.npz",
+                uid=list(boundaries),
+                off=offsets,
+                ends=ends,
+                lp=np.zeros(len(ends)),
+            )
+            students = {"target": {"repo": "r", "family": "w70", "split": "private"}}
+            baseline = grid(np.full((4, 8), 0.2))
+            result = build(
+                {"r": baseline}, students, folder, folder, [], False, channels=["large"]
+            )
+            expected = adjust(baseline, {"large": [1]})
+            self.assertEqual(result, {"r": expected})
 
     def test_public_keys_and_discovery_rows_do_not_enter_validation(self):
         private = {"repo": "private", "split": "private", "family": "apt"}
