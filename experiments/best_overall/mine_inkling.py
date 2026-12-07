@@ -1,4 +1,4 @@
-"""Reproduce the Inkling marker panel using the two public Gemma 12B anchors."""
+"""Mine teacher phrase markers using the two public Gemma 12B anchors."""
 
 import argparse
 import hashlib
@@ -11,6 +11,10 @@ from pathlib import Path
 import numpy as np
 from teacher_signatures import TEACHERS, TraceScores, write_new
 
+ANCHORS = {
+    "inkling": ("378bfb1c", "d0f25bd6"),
+    "large": ("d0f25bd6", "378bfb1c"),
+}
 WORD = re.compile(r"[A-Za-z]+")
 
 
@@ -28,7 +32,7 @@ def trigrams(text):
             )
 
 
-def candidate_spans(path):
+def candidate_spans(path, target="inkling"):
     counts = Counter()
     support = defaultdict(Counter)
     spans = defaultdict(list)
@@ -45,17 +49,17 @@ def candidate_spans(path):
                     continue
                 seen.add(phrase)
                 support[phrase][teacher] += 1
-                if teacher == "inkling":
+                if teacher == target:
                     spans[phrase].append(
                         (record["prompt_id"], [record["uid"], start, stop])
                     )
-    n_ink = counts["inkling"]
-    n_other = counts.total() - n_ink
+    n_target = counts[target]
+    n_other = counts.total() - n_target
     selected = {}
     for phrase, observations in spans.items():
-        n = support[phrase]["inkling"]
+        n = support[phrase][target]
         other = support[phrase].total() - n
-        if n >= 6 and (n + 1) / (n_ink + 2) > 4 * (other + 1) / (n_other + 2):
+        if n >= 6 and (n + 1) / (n_target + 2) > 4 * (other + 1) / (n_other + 2):
             selected[phrase] = observations
     return selected
 
@@ -64,12 +68,13 @@ def prompt_half(prompt):
     return hashlib.sha256(prompt.encode()).digest()[0] % 2
 
 
-def mine(banks):
+def mine(banks, target="inkling"):
+    positive_key, negative_key = ANCHORS[target]
     ranked = []
     for channel, texts, scores in banks:
-        positive = TraceScores(scores / "378bfb1c.npz")
-        negative = TraceScores(scores / "d0f25bd6.npz")
-        for phrase, observations in candidate_spans(texts).items():
+        positive = TraceScores(scores / f"{positive_key}.npz")
+        negative = TraceScores(scores / f"{negative_key}.npz")
+        for phrase, observations in candidate_spans(texts, target).items():
             differences = [[], []]
             halves = [[], []]
             positive_values, negative_values = [], []
@@ -106,11 +111,13 @@ if __name__ == "__main__":
     parser = argparse.ArgumentParser(description=__doc__)
     for name in ("answer-texts", "trace-texts", "answer-scores", "trace-scores", "out"):
         parser.add_argument("--" + name, required=True, type=Path)
+    parser.add_argument("--teacher", choices=tuple(ANCHORS), default="inkling")
     args = parser.parse_args()
     panel = mine(
         (
             ("answers", args.answer_texts, args.answer_scores),
             ("traces", args.trace_texts, args.trace_scores),
-        )
+        ),
+        args.teacher,
     )
     write_new(args.out, panel)
