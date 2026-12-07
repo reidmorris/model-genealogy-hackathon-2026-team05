@@ -1,0 +1,62 @@
+{
+  "students": 6,
+  "distinct_binary_recipes": 4,
+  "all_trace_teachers_correct": 4,
+  "fork_correct": 6,
+  "whole_trace_correct": 3,
+  "first_token_correct": 5,
+  "without_base_correct": 4,
+  "answer_fork_correct": 1,
+  "baseline_gap_correct": 4,
+  "adjusted_gap_correct": 6,
+  "gsm8k_correct": 5,
+  "math500_correct": 4,
+  "baseline_grid": {
+    "n": 216,
+    "pos": 24,
+    "auc": 0.8461371527777778,
+    "brier": 0.06159868175925926,
+    "logloss": 0.2368419089793037,
+    "brier_zero": 0.1111111111111111
+  },
+  "baseline_math": {
+    "n": 54,
+    "pos": 6,
+    "auc": 0.8784722222222222,
+    "brier": 0.06758022518518518,
+    "logloss": 0.23682996969700448,
+    "brier_zero": 0.1111111111111111
+  },
+  "baseline_IF": {
+    "n": 54,
+    "pos": 8,
+    "auc": 0.7690217391304347,
+    "brier": 0.08821062462962963,
+    "logloss": 0.32613919133571706,
+    "brier_zero": 0.14814814814814814
+  },
+  "adjusted_grid": {
+    "n": 216,
+    "pos": 24,
+    "auc": 0.9368489583333334,
+    "brier": 0.04961795685185185,
+    "logloss": 0.19751612639818383,
+    "brier_zero": 0.1111111111111111
+  },
+  "adjusted_math": {
+    "n": 54,
+    "pos": 6,
+    "auc": 0.9652777777777778,
+    "brier": 0.0520808262962963,
+    "logloss": 0.19224250315044783,
+    "brier_zero": 0.1111111111111111
+  },
+  "adjusted_IF": {
+    "n": 54,
+    "pos": 8,
+    "auc": 0.9755434782608695,
+    "brier": 0.05578712388888887,
+    "logloss": 0.21342352755779428,
+    "brier_zero": 0.14814814814814814
+  }
+}
