@@ -86,10 +86,12 @@ Twin copying is worth 7.84 private points. The rest of the model is 5.04 points 
 
 ## Before submitting it again
 
-- `llama405` predates the organizers' removal of that teacher. Set it to 0 everywhere.
-- Two files build on this one and have not been scored. Both set `llama405` to 0:
+- `llama405` predates the organizers' removal of that teacher. Set it to 0 everywhere. A dry-run test shows it
+  doesn't change the score, so this is for the rules only.
+- Three files build on this one and have not been scored. All set `llama405` to 0:
   - `~/agents/lawrence-5/runs/tier1-surgical/`
   - `~/agents/lawrence-5/runs/tier2-sharpen/`
+  - `~/agents/reid-1/runs/fp-suppress/` (the [capability-total cap](#capability-total-cap-on-entry-2-fp-suppress))
 
 ## Prompt-swap candidate for the five untransferred g31 and GPT-OSS models
 
@@ -115,6 +117,74 @@ python experiments/best_overall/apply_prompt_swap.py --held-out \
 
 The held-out command applies the same R2 rule to the numeric public model forecast before the adjustment. The new submission-format candidate's SHA-256 begins `19ef0492db391f5c`. The original official submission can be reproduced with the original commands below.
 
+## Capability-total cap on entry 2 (fp-suppress)
+
+**Question:** does entry 2 lose points to teachers it names where there are none?
+
+Yes, but not through low hedges. It loses them by spreading probability over several teachers in one capability,
+when most capabilities have exactly one teacher. Each rule below was applied to held-out public forecasts and scored
+with dry runs. The forecasts are:
+
+- the main model, candidate 2 group-held, before R2: `~/agents/shamith-3/runs/identity-if/public/baseline.json`;
+- submission 5: `~/agents/lawrence-11/runs/reffree-domain-c2/heldout_43_v3ens_wf_bC0.50.json`.
+
+| Rule | Main model, 9 public | Main model, 7 distilled | Submission 5, 9 public | Submission 5, 7 distilled |
+| --- | ---: | ---: | ---: | ---: |
+| As is | 71.178 | 71.651 | 76.471 | 78.243 |
+| Cells below 0.25 halved | 70.680 | 70.908 | 75.694 | 77.397 |
+| Cells below 0.25 zeroed | 69.119 | 69.218 | 74.239 | 75.957 |
+| Cells below 0.4 halved | 71.423 | 71.633 | 75.954 | 77.632 |
+| Non-top teachers ×0.7 | 71.914 | 72.497 | 76.230 | 78.053 |
+| **Capability total ≤ 1.2, top teacher kept** | **73.229** | **74.158** | 76.545 | 78.374 |
+| Capability total ≤ 1.5, top teacher kept | 72.875 | 73.663 | 76.467 | 78.237 |
+
+Every column is the scorer's aggregate. On the main model the cap's gain comes from the two distilled Gemma 31B
+students, `d3b383` (+14.3) and `fc7a68` (+9.6). Both have `large` in all four capabilities. `d0f25b` loses 0.5.
+
+**Candidate, not submitted.** It is entry 2 with `llama405` set to 0 and the 1.2 cap applied to the untransferred rows
+whose top teacher is corroborated:
+
+- `13b7fe`, `7713b7`, `bf24be`: Gemma 31B students outside every weight group. `large` is first in every
+  capability, and lawrence-5 measured r = 0.984–0.997 between them and `fc7a68`.
+- `9e85d3`: one cell moves by 0.03.
+
+`d13727` is left alone, because lawrence-5's trace and self-ID evidence says its top teacher, `beam`, is wrong and the
+cap would shrink `ergo`. Twin rows, the w70 pair and the Apertus rows are unchanged. No top teacher changes, the
+full-file dry run scores 100.0, and the SHA-256 begins `3109d8e61a149572`.
+
+Scored against `fc7a68`'s key, the three Gemma 31B rows rise:
+
+| Student | Entry 2 | Capped |
+| --- | ---: | ---: |
+| `13b7fe` | 83.65 | 92.46 |
+| `7713b7` | 85.26 | 92.26 |
+| `bf24be` | 85.94 | 92.86 |
+
+That is about +0.6 private if those students are `large`-only.
+
+This file builds on entry 2, not on the teacher-signature candidate above. The prompt swap and teacher signatures
+change the same rows, and stacking the cap on them is untested.
+
+**Side findings.**
+
+- **`llama405` doesn't change the score.** `d3b383`'s key at 0.9 scores 98.25 with `llama405` at 0, 0.15 or 0.5.
+- **An undistilled student barely penalises false teachers.** On the two public bases, `de732c`'s entry-2 row
+  (3.08 total probability) scores 97.22, and an empty row scores 100.
+- **Emptying `de732c` is risky.** Suppose it is distilled `large`-first like its four Apertus siblings, with stand-in
+  `d3b383`. Then its entry-2 row scores 79.75, and an emptied row scores 52.61. Emptying pays only above about 90%
+  confidence that it is the untouched base, and the direct check against the Hugging Face base never completed.
+
+`verbatim/reid-1/fp-suppress/` holds byte-identical copies of the scripts that ran. Their server paths are hard-coded.
+Run them from `~/agents/reid-1/repo`, with `TEAM_API_KEY` loaded, as `uv run --locked python ../runs/fp-suppress/<script>`:
+
+| Script | What it does |
+| --- | --- |
+| `sweep.py` | Shrink, power, weak-row and non-top rules |
+| `sweep2.py <forecast.json> <tag>` | Cap rules |
+| `analyze.py` | Mass left in each team file, and the bases scored |
+| `analyze2.py` | The `de732c` risk and the `llama405` test |
+| `final.py` | Builds the candidate |
+
 ## Files (server)
 
 - `~/agents/john-2/runs/best-combo/`:
@@ -123,6 +193,8 @@ The held-out command applies the same R2 rule to the numeric public model foreca
   - `official_2.json`.
 - `~/agents/reid-1/runs/candidate2-transfer/`: step 1 output.
 - `~/agents/john-6/runs/twin-ablation/`: entry 4.
+- `~/agents/reid-1/runs/fp-suppress/`: the capped candidate `predictions.json` (SHA-256 `3109d8e61a149572…`), its
+  scripts and results.
 
 Prediction files are not committed, because the repo is public.
 
