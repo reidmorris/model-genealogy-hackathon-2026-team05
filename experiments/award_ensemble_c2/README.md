@@ -17,13 +17,13 @@ The forecasts below build on entry 5. A teammate reports **74.03 private** for t
 
 **How "held out" is measured.** It is the scorer's aggregate on the 9 public students. Each student is predicted
 without its own key, and `397bf0` and `5ea7dc` are held out together. I re-ran the dry runs for submission 5, N1 and
-N2. The bar is 68.5: the leave-one-out frequency prior.
+N2. The bar is the frequency prior: 68.5 leave-one-out, and 67.2 with the pair held out together (table below).
 
 ## Calibrating teacher presence
 
 The new candidate starts from S (rank-only) and N1. It uses the opening half of each teacher's answers as a separate measurement of teacher identity. It also looks for teachers whose 96-character answer prefixes rank highly on the original question and whose likelihood drops when the question is swapped. For each teacher, only its publicly labeled unused domains contribute to this swap calibration. At inference the parameters are fixed. The method reads the target's likelihood archives and fixed teacher texts. Weights-only checkpoints skip the swap feature because their custom decoder lacks native calibration.
 
-The opening signal adds 0.25 times its standardized score to the log odds across a teacher's four cells. The swap signal adds 0.5 times the signed effect with the smaller magnitude when the two standardized effects agree in sign. Each teacher's peak then gets a log-odds slope of 1.25 and an offset of 0.5 times the weaker of its mean answer and mean trace evidence. Other domains keep their adjusted probabilities up to the new peak. The cap is 0.99. The frozen calibration uses the nine public checkpoints, with each target configuration excluded from its own training fold. It shares the branch's public-training eligibility assumption.
+The opening signal adds 0.25 times its standardized score to the log odds across a teacher's four cells. The swap signal adds 0.5 times the signed effect with the smaller magnitude when the two standardized effects agree in sign. Each teacher's peak then gets a log-odds slope of 1.25 and an offset of 0.5 times the weaker of its mean answer and mean trace evidence. Other domains keep their adjusted probabilities up to the new peak. The cap is 0.99. The frozen calibration uses the nine public checkpoints, with each target configuration excluded from its own training fold. It shares the award entry's public-training eligibility assumption.
 
 | Public comparison | N1 + N2 | Calibrated teacher peaks |
 | --- | ---: | ---: |
@@ -118,7 +118,7 @@ Every step predicts a student from that student's checkpoint alone.
 
 | Step | Owner | Forecast | Code |
 | --- | --- | --- | --- |
-| A | reid-1 | **isolated-v3.** One logistic regression on the student's own answer and trace log-probs (centred over the teachers of each prompt), its own self-ID z-score and the frequency prior, fitted on the 6 distilled public students. Each teacher's split across capabilities is then blended with the public keys' split. | `challenge/build_isolated.py --allocation blend` (card on branch `reid-1/award-isolated-v3`) |
+| A | reid-1 | **isolated-v3.** One logistic regression on the student's own answer and trace log-probs (centred over the teachers of each prompt), its own self-ID z-score and the frequency prior, fitted on the 6 distilled public students. Each teacher's split across capabilities is then blended with the public keys' split. | `challenge/build_isolated.py --allocation blend` ([card](../award_isolated_v3/README.md)) |
 | B1 | john-2 | **prior-nudge.** The frequency prior, nudged by the student's own preference for each teacher's reasoning traces (beta 0.5). | `experiments/reffree/prior_nudge.py` ([README](../prior_nudge/README.md)) |
 | B2 | reid-8 | **Single-checkpoint forecast.** Pairwise passage preferences, self-ID probes and intermediate-layer identity. No training on other students. | `verbatim/reid-8/private_forecast/predict.py` and `verbatim/reid-8/isolated_*` |
 | B | lawre-17 | **isolated-odds.** B1 in log odds, plus half of B2's deviation from its median teacher in each capability. | `verbatim/lawre-17/isolated-odds/combine.py` |
@@ -250,6 +250,8 @@ The rank-only file's SHA-256 begins `71460e6a8fb21e80`, and the trace-and-swap f
 Prediction files are not committed, because the repo is public.
 
 ## To enter a candidate
+
+Written on the day. [docs/submissions.md](../../docs/submissions.md) records no submission of either file.
 
 A human submits the candidate, then puts the new id at the top of this file and in `WRITEUP.md`:
 - **N1:** `bash ~/agents/john-2/runs/award-entry-v2/submit_official.sh`.

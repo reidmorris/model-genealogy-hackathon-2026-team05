@@ -1,5 +1,7 @@
 # prior-nudge (john-2): reference-free award entry
 
+Not submitted on its own. It became part B1 of official entry 5 ([docs/submissions.md](../../docs/submissions.md)).
+
 **Method (every checkpoint in isolation, no reference model, no same-architecture peers, no twin copying):**
 
     P(T, c) = sigmoid( logit(prior(T, c)) + beta * z_T ),  beta = 0.5

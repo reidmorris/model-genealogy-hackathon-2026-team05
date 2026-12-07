@@ -62,7 +62,7 @@ scores, dry runs only. No official submission.
 
 ## Choosing on synthetic students instead of public dry runs (`synth_cv.py`, 01:03 UTC)
 
-Picking variants by public dry run stopped predicting the private score (see the last caveat), so every choice here is
+Picking variants by public dry run stopped predicting the private score (see the caveats), so every choice here is
 scored by leaving one synthetic student out. The public dry run is a final check only.
 
 - **Synthetic students: 12**, each a LoRA on teacher answers with a main and a secondary teacher, scored on held-out

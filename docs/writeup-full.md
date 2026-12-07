@@ -2,7 +2,17 @@
 
 This is the long version of the writeup, as it stood on `main` at `96a3fa1`. The submitted
 [WRITEUP.md](../WRITEUP.md) is a short version of it for official submission 5. Only the links and the team line
-have been changed here.
+have been changed here, so its statements are as of that day.
+
+Three points to read with care, found on review on 7 Dec:
+
+- **"Held out" mixes two holdouts.** Entry 1's 70.8 and part A's 72.3 are plain leave-one-out. With the gpt-oss
+  pair held out together, as the Evaluation paragraph defines it, part A scores 71.6
+  ([award_isolated_v3](../experiments/award_isolated_v3/README.md)).
+- **The 11 of 11 on synthetic students uses a null from calibration students.** From the checkpoint alone the same
+  comparison has a cell AUC of 0.86 ([GROUND_TRUTH.md](../experiments/reffree/GROUND_TRUTH.md)).
+- **The code pin `83194ec` covers the official entries.** Six experiment folders were merged later: `attrib`,
+  `award_cell_nudge`, `award_isolated_v3`, `matched_trace`, `transfer` and `weight_tokens`.
 
 ## Team and method
 

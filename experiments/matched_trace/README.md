@@ -2,6 +2,8 @@
 
 On 99 matched math prompts, the shift in a student's next-token preference from its base correctly ranked **Beam versus Mistral Large 4 for all six scored public students**. Candidate 2 ranked this pair correctly for four students. Ranking the two teachers by the change in likelihood of their full scored traces picked Beam every time and scored three of six.
 
+This is an exploratory result. The six students are four distinct recipes, their labels were used to develop the method, both GPT-OSS intervals include zero, and no private score was measured.
+
 The cleanest comparison is within Gemma 12B. The two students share a base, were trained by different math teachers, and move in opposite directions on the same token choices. Mistral's share fell by **13.5 percentage points** for the Beam student and rose by **17.1 points** for the Mistral student.
 
 ![Math teacher preference by student, with prompt-bootstrap intervals](results/math_trace_forks.png)
@@ -74,5 +76,5 @@ To rebuild the complete draft from cached private scores, add `--candidate "$DAT
 
 - [Per-student effects and controls](results/public_results.csv)
 - [Public held-out forecasts](results/public_holdout.json)
-- [Complete candidate](results/candidate.json)
+- The complete candidate, `candidate.json`, is not committed: prediction files stay out of this public repo. The `--candidate` command above rebuilds it.
 - [Private changes and uncertainty](results/private_changes.csv)

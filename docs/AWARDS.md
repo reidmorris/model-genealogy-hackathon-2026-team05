@@ -30,6 +30,9 @@ henry on Discord at 2:04 pm PT (22:04 UTC), asked what counts as a reference mod
   privileged or specific information may hurt generalizability and judging.
 - **Gray area.** How specific the priors may be in the non-reference track is unsettled. Ask henry when in doubt.
 
+[award-rules.md](award-rules.md) records a looser wording, relayed by john-2 at 2:47 pm PT: a fixed reference of a
+different architecture is allowed. This repo does not record which of the two governs.
+
 In our pipeline this rules out (reid-1 `exp-isolated`):
 - own-base subtraction: the answer scores, john-4's clip/rank and the base-subtracted self-ID;
 - john-3's weight-group label transfer, and any blend toward a twin student's answer key;

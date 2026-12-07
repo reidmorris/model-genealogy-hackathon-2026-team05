@@ -9,7 +9,7 @@ out together and `llama405` at 0. Private scores can't be broken down this way.
 ## Bottom line
 
 - **Teacher attribution is half aced.** For every distilled public student, the most likely teacher is a true teacher
-  (7 of 7). But the 7 students have 17 true teachers between them, and our models are confident (p ≥ 0.5) about only
+  (7 of 7; the frequency prior alone gets 6 of 7). But the 7 students have 17 true teachers between them, and our models are confident (p ≥ 0.5) about only
   6 or 7 of them. Second and third teachers are mostly missed.
 - **Domain attribution is weaker item by item.** Within a capability, the most likely teacher is one of that
   capability's teachers for 16 of 25 capabilities (64%). About half of the 9 misses are really teacher misses: the
@@ -17,8 +17,8 @@ out together and `llama405` at 0. Private scores can't be broken down this way.
 - **In points, the teacher set matters far more than the domain split.** Give the held-out model the true teacher set,
   keeping its own split across capabilities, and the scorer's aggregate rises from 71.2 to 91.4. Give it the true
   split, keeping its own confidence in each teacher, and it rises only to 72.9. Both together give 99.7.
-- **The award model's domain split was at chance, and that is fixed.** The award entry is `candidate-isolated`, which
-  uses each student alone. Its model put a true teacher's top capability right for 3 of 15 teachers. Blending its
+- **The award model's domain split was at chance, and that is fixed.** The award model is `candidate-isolated`, which
+  uses each student alone (it later became part A of official entry 5). Its model put a true teacher's top capability right for 3 of 15 teachers. Blending its
   split with how the public keys divide each teacher across capabilities gets 8 of 15, worth 0.2–0.4 points:
   `candidate-isolated-v3`.
 - **The main model's domain split is already reasonable** (10 of 15). The same blend costs it 0.2–0.7 points, so the
@@ -135,8 +135,8 @@ average.
 
 - **Main entry:** keep the domain split as it is. If more points are possible, they are in the teacher set, especially
   second and third teachers (6–7 of 17 found).
-- **Award entry:** `~/agents/reid-1/runs/candidate-isolated-v3/predictions.json` is the better file. A human must
-  submit it officially, and the writeup must name that submission.
+- **Award entry:** `~/agents/reid-1/runs/candidate-isolated-v3/predictions.json` is the better file. (It went in as
+  part A of official entry 5, not alone.)
 - **Writeup:** report teacher and domain attribution separately, as in the two tables above. The honest claim is that
   we name each student's main teacher reliably. Splitting it across capabilities is weaker, and second teachers are
   weaker still.

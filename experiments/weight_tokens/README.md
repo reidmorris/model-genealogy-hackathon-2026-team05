@@ -54,11 +54,14 @@ for 22 private students. The prior is john-1's leave-one-out frequency prior.
 | Relation to the public anchor | Cell probability |
 | --- | --- |
 | Near-identical change (`9870ba`←`378bfb`; `3ebcc2`, `5ca812`←`d0f25b`; `466465`←`397bf0`; `379dbc`, `f1a05b`←`d3b383`) | 0.9 if the anchor has the cell, else min(prior, 0.1) |
-| Same g12 block only (15 students) | 0.6 × anchor label + 0.4 × prior |
+| Same g12 block only (16 students) | 0.6 × anchor label + 0.4 × prior |
 | Subgroup-only self-ID name (`nemotron` for `b38a45`/`c65c6a`, `ergo` for `db5bb7`/`e1242b`/`fcc75b`) | at least 0.25 in every capability |
 
 Dry runs score only public students, so this rule can't be measured before the
-official submission. Use it, if at all, for the 7 near-identical cases.
+official submission. Use it, if at all, for the 6 near-identical cases.
+
+Measured later: official entry 4 is entry 2 without its 24 twin blends (the 22 group mates here and the 2 private
+70B students), and it scored 7.84 private points lower ([docs/submissions.md](../../docs/submissions.md)).
 
 ## Reproduce
 

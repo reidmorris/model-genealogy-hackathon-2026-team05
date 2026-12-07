@@ -61,7 +61,7 @@ public student with a different key) w = 0.5; the self-ID top teacher gets w if 
 
 | File | What | Use |
 | --- | --- | --- |
-| `predictions_final.json` | Model only, **teacher-wide features** (each feature averaged over capabilities; capability from the public prior), as the ground-truth test implies ([GROUND_TRUTH.md](GROUND_TRUTH.md)). Held out: AUC 0.812, Brier 0.078, top 6/7 | **The reference-free method** (award entry) |
+| `predictions_final.json` | Model only, **teacher-wide features** (each feature averaged over capabilities; capability from the public prior), as the ground-truth test implies ([GROUND_TRUTH.md](GROUND_TRUTH.md)). Held out: AUC 0.812, Brier 0.078, top 6/7 | **The reference-free method** (the award candidate at the time; the award entry became official entry 5) |
 | `predictions_notwins.json` | Model only, per-capability features. Held out: AUC 0.818, Brier 0.077 (same within noise) | Superseded |
 | `predictions.json` | Model + twin transfer | Benchmark artifact: copies public siblings' keys (see METHOD.md) |
 

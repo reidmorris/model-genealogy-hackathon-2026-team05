@@ -8,7 +8,7 @@ to come from that model alone, with no base model to compare against.
 Distillation trains the student on a teacher's outputs, so the student learns to write the way that teacher writes.
 Afterwards, when you show the student that teacher's text, it is less surprised by it than by other teachers' text.
 
-That is what we measure. We have sample answers and reasoning traces from each of the 9 teachers. We feed each one to
+That is what we measure. We have sample answers from each of the 9 teachers, and reasoning traces from the 6 that expose them. We feed each one to
 the student and record how likely it finds each token (the per-token log-prob). A student trained on Inkling's math
 answers should find Inkling's math answers unusually predictable.
 

@@ -31,6 +31,12 @@ those scores into a probability per capability and teacher.
 `texts_sys.jsonl` holds the 3,573 teacher answers that `score.py` scores (prompt, system prompt, answer, tool
 calls). The raw OpenRouter cache is not in git.
 
+## Data directory
+
+Several experiment READMEs take a challenge data directory (`D`, `DATA`). It is a working folder outside git that
+holds `students.json`, the text files and the cached run outputs those READMEs name (`scores_all/`,
+`scores_reason/`, `selfid_all/`, `isolated_inputs/`, `domain_attribution/`, `out_exp2b/`, `out_candidate2/`).
+
 ## On the team server
 
 Follow [AGENTS.md](../AGENTS.md) (log lines, GPU locks, free GPUs). `score.py` refuses to run

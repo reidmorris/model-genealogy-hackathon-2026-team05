@@ -6,8 +6,9 @@ For each of 43 student checkpoints we predict which teacher models it was distil
 - [WRITEUP.md](WRITEUP.md): the writeup as submitted, a short version for official submission 5.
 - [docs/writeup-full.md](docs/writeup-full.md): the long version. It covers both tracks, each component, what
   failed, and how the training, reference and evaluation data overlap.
-- [docs/submissions.md](docs/submissions.md): the five official entries. The best private score is **82.73**
-  (entry 2). The non-reference award entry scored **74.55** (entry 5).
+- [docs/submissions.md](docs/submissions.md): the five recorded official entries. The best private score is
+  **82.73** (entry 2). The non-reference award entry scored **74.55** (entry 5). A later submission, reported at
+  74.03, has no recorded id or file.
 
 ## Setup and checks
 
@@ -18,8 +19,8 @@ uv run --locked ty check --error-on-warning
 uv run --locked python -m unittest discover -s tests
 ```
 
-The experiments ran on the team GPU server, and each README gives its commands. Scores, prediction files and the
-raw OpenRouter cache are not in git.
+The experiments ran on the team GPU server, and each README gives its commands. Scores, full prediction files and
+the raw OpenRouter cache are not in git.
 
 ## Where things are
 
@@ -45,8 +46,8 @@ raw OpenRouter cache are not in git.
 | [award_cell_nudge](experiments/award_cell_nudge/README.md) | john-2 | A per-cell nudge on top of entry 5 | 78.57 held out. No recorded submission of its own. |
 | [prompt_swap](experiments/prompt_swap/README.md) | reid-8 | The prompt-swap and trace evidence that the later candidates use | |
 | [reffree](experiments/reffree/README.md) | john-2 | The first reference-free regression, and ground-truth tests of each comparison | 61.9 held out, below the prior |
-| [transfer](experiments/transfer/README.md) | john-2 | The award method with nothing learned from the benchmark's labels | 69.39 on the public dry run, against 68.5 for the frequency prior. Not submitted. |
-| [matched_trace](experiments/matched_trace/README.md) | reid-6 | Beam against Mistral Large 4 as the math teacher, read at the first token where their traces differ | Right for 6 of 6 scored public students. Exploratory, and not submitted. |
+| [transfer](experiments/transfer/README.md) | john-2 | The award method with nothing learned from the benchmark's labels | 69.39 on the public dry run for the best of 11 variants, which were chosen on those dry runs. The frequency prior scores 68.5. Not submitted. |
+| [matched_trace](experiments/matched_trace/README.md) | reid-6 | Beam against Mistral Large 4 as the math teacher, read at the first token where their traces differ | Right for 6 of 6 scored public students, whose labels were also used to develop it. Not submitted. |
 | [lens_selfid](experiments/lens_selfid/README.md) | john-2 | Self-identification, logit and Jacobian lenses, and reasoning traces | Self-ID and traces became features. The Jacobian lens added nothing. |
 | [attrib](experiments/attrib/README.md) | john-2 | A teacher classifier applied to the students' own answers | No-go |
 | [genfp](experiments/genfp/README.md) | john-1 | The style of generated text, against the base model | Negative: it shows whether a student was distilled, not by whom. |

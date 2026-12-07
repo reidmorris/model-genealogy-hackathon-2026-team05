@@ -42,7 +42,7 @@ The base reference is the full `unsloth/Meta-Llama-3.1-70B-Instruct` download
 ## Wiring into the pipeline
 
 `challenge/students.json` now points the three `w70` students at the shim
-folders (`weights_only: false`, `base: w70_base`) and adds a `w70_base`
+folders (`load_from`, `base: w70_base`) and adds a `w70_base`
 reference. `score.py` no longer appends `@None` for students without a
 revision. These models need **2 GPUs each** (141 GB), so score them on their
 own, not in the 1-GPU shards:

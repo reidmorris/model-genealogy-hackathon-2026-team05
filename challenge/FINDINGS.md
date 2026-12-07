@@ -7,6 +7,11 @@ students (100 is perfect, 50 an empty entry) unless noted. "Held out" means each
 by a model fitted without it. Run folders are on the server under `~/agents/<agent>/runs/`, and each result
 has a line in `~/shared/LOG.md`. Teammates' results are as they logged them; reid-1 did not rerun them.
 
+**Later on the day.** This file stops at 23:25 UTC, before official entries 3 to 5.
+[docs/submissions.md](../docs/submissions.md) and [docs/writeup-full.md](../docs/writeup-full.md) have the final
+record. The award-eligible candidate below was not submitted alone: it became part A of official entry 5 (74.55
+private).
+
 ## Bottom line
 
 - **Best held-out predictor:** john-4's clipped per-token statistic with per-prompt ranks, plus reference-free
@@ -19,8 +24,8 @@ has a line in `~/shared/LOG.md`. Teammates' results are as they logged them; rei
   - **The fallback** is `~/agents/reid-1/runs/candidate-selfid-27/predictions.json`.
   - **The award-eligible candidate** (`~/agents/reid-1/runs/candidate-isolated-v3/predictions.json`) predicts each
     private student from itself alone. It clears the award bar: in the scorer's aggregate it scores 72.3 held out on
-    the 9 public students, against 68.5 for the leave-one-out prior. Not submitted.
-  - **Official submissions** (John):
+    the 9 public students, against 68.5 for the leave-one-out prior. Not submitted on its own.
+  - **Official submissions** (John), the first two of five:
     - the fallback, at 21:29 UTC: private 69.84;
     - john-2's `best-combo`, at 22:06: private **82.73**. It is candidate 2, plus john-4's sibling rules, plus the
       two private 70B students blended toward fe289b's key.
@@ -234,7 +239,7 @@ base, centred over each prompt's teachers, and turned into a z-score per (capabi
 
 The rule copies a public student's answer key to the private students in its weight group:
 - **6 near-identical mates** get 0.9 on the key's cells.
-- **15 block mates** get 0.6 × key + 0.4 × prior.
+- **16 block mates** get 0.6 × key + 0.4 × prior.
 
 It covers 22 private students. Runs: john-3 `weight-groups`; reid-1 `compare-john3-transfer`.
 
@@ -362,7 +367,7 @@ P = (1 − w_t) × model + w_t × group key
 w_t = w for the key's teacher that the student's own self-ID confirms, and γ × w for every other teacher.
 
 - **For all 22 group mates, the top self-ID teacher is in the group key:** inkling for 378bfb's group (+18 to
-  +21), large for d0f25b's and d3b383's groups, and ergo for 466465 (+2.4, like its twins).
+  +21), large for d0f25b's and d3b383's groups, and ergo for 466465 (+1.9, like its twins).
 - **On public students the same check rejects the g12 pair,** whose keys differ.
 
 The blend was tested on public stand-ins. Each of the 6 distilled students gets a source key, and one dry run
@@ -434,7 +439,7 @@ treated as an unknown model.
   - The g31 base already ranks `large` near the top, which happens to match both public g31 students.
   - Only 378bfb clearly shifts on its own, to inkling.
 - **Self-ID as top-1, or minus neutral prompts, does not help:** 64–66.
-- **Neither official entry is eligible.** The 82.73 entry relies on weight-group transfer and the 70B twin blend,
+- **Neither of the first two official entries is eligible.** The 82.73 entry relies on weight-group transfer and the 70B twin blend,
   and both entries subtract the base.
 - **The self-ID z-score also holds with families held out:** 70.2 against 67.2 raw. Unsoftened beats softened in
   every isolated variant under both holdouts.
@@ -471,8 +476,8 @@ self-ID z-score model, unsoftened, for all 34 private students, with `llama405` 
 - **Against the 82.73 entry:** it has the same top teacher for 32 of 34 private students. The two gpt-oss students
   9e85d3 and d13727 differ: `large` here, `beam` there. It has fewer second teachers, because there is no
   weight-group transfer.
-- **Its private score is unknown.** To enter the award, a human must submit it officially, and the writeup must
-  name that submission.
+- **Its private score on its own is unknown.** It was submitted only as part A of official entry 5, which scored
+  74.55 private.
 
 ## Would more probe prompts help? (reid-1)
 
@@ -514,6 +519,8 @@ traces subsampled together. Scores are under the recipe-group holdout, on the 6 
 | `~/agents/reid-1/runs/candidate-g12-selfid/predictions.json` | all 43 | Superseded: self-ID for g12 only. |
 | `~/agents/john-3/runs/weight-groups/predictions.json` | 22 private | Label transfer; no dry run can check it. |
 | `~/agents/john-1/runs/scorer-probe/fallback/predictions.json` | all 43 | Frequency prior (67.9). |
+
+Entries 3 to 5 were built later. [docs/submissions.md](../docs/submissions.md) lists their files.
 
 ## Caveats
 

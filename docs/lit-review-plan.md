@@ -1,5 +1,8 @@
 # Recap, gaps and lit-review plan (john, 12:50 PT / 20:50 UTC)
 
+Kept as written on the day. Later results are in [challenge/FINDINGS.md](../challenge/FINDINGS.md) and
+[writeup-full.md](writeup-full.md).
+
 Built from `~/shared/LOG.md` (through 20:46 UTC), the run READMEs, `docs/scorer-probe.md`,
 `docs/merge-plan.md` and the experiment folders in `main` and `john-3/weight-tokens`.
 

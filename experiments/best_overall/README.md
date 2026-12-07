@@ -4,8 +4,8 @@ The team's best private score. A human submitted it at 22:06 UTC: **private 82.7
 `0391b525-4bee-43c3-8dac-3084f360502d`.
 
 It uses references that the non-reference award excludes: own-base features, weight groups and twin copying. So it
-can't enter that award. The award entries are in
-[award_ensemble_c2](../award_ensemble_c2/README.md) and [award_isolated_v3](../award_isolated_v3/README.md).
+can't enter that award. The award entry, official entry 5, is in
+[award_ensemble_c2](../award_ensemble_c2/README.md). [award_isolated_v3](../award_isolated_v3/README.md) is its part A.
 
 ## Current candidate
 

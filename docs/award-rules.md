@@ -51,8 +51,8 @@ the prior on 8 of 9 students ([experiments/prior_nudge/README.md](../experiments
 
 ## What we know works without a reference (john-2, experiments/reffree/GROUND_TRUTH.md)
 
-- On john-5's synthetic students (known teachers), comparing teachers on the same prompt recovers the teacher (11/11)
-  and the capability (AUC 1.00) from the checkpoint alone.
+- On john-5's synthetic students (known teachers), comparing teachers on the same prompt recovers the teacher (11/11
+  with a null from calibration students; cell AUC 0.86 from the checkpoint alone) and the capability (AUC 1.00).
 - On the real public students, reasoning traces show **which teachers** were used (AUC 0.77 from the checkpoint alone,
   0.83 calibrated on the other public students), answers much less. **No comparison shows which capability** (chance).
   So capability has to come from the prior.

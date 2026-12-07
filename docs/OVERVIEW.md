@@ -66,7 +66,7 @@ illustration. The real teachers are the 9 open models listed above.
 | | |
 | --- | --- |
 | Public students | 9 HF checkpoints (`henryac/<hash>`), each with an `answer_key.json` on its `main` branch. One is weights-only. |
-| Private students | 34, which decide the score. Two are weights-only, so we can't chat with them without writing our own loader. |
+| Private students | 34, which decide the score. Two are weights-only, so chatting with them needs our own loader ([experiments/weights_only](../experiments/weights_only/README.md)). |
 | Per team | 8×H100 node, $500 OpenRouter (we can query the teachers directly) |
 | Per person | $1500 OpenAI credits |
 

@@ -16,4 +16,4 @@ python experiments/prompt_swap/measure.py \
   --out "$RUN/evidence"
 ```
 
-`STUDENTS` is the existing pinned `challenge/students.json` containing each target's repository, split, family and weights-only flag. The measurement reads each target in isolation and stores two four-domain, eight-teacher evidence grids. The branch-specific final steps preserve the teacher totals in the source forecast. They omit the withdrawn teacher when converting legacy inputs to the current eight-teacher roster. The public token-amount cells in the submission-format inputs are preserved.
+`STUDENTS` is the existing pinned `challenge/students.json` containing each target's repository, split, family and weights-only flag. The measurement reads each target in isolation and stores two four-domain, eight-teacher evidence grids. Each candidate's final steps preserve the teacher totals in the source forecast. They omit the withdrawn teacher when converting legacy inputs to the current eight-teacher roster. The public token-amount cells in the submission-format inputs are preserved.

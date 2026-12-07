@@ -20,7 +20,8 @@ is saved next to the file.
 
 Submission 1: id `ffe7b5df-ac5f-4497-a049-1f38789d3748`, response at
 `~/agents/john-2/runs/submit-reason-g12/official_1_baseline.json`. The same method scored 70.8 on the
-held-out public dry run, so the held-out estimate has tracked the private score closely.
+held-out public dry run, close to its private score. Later entries were further apart: entry 5 scored 76.47 held
+out and 74.55 private, and the candidate reported at 74.03 private had scored 82.54 held out.
 
 Submission 2: id `0391b525-4bee-43c3-8dac-3084f360502d`, response at
 `~/agents/john-2/runs/best-combo/official_2.json`. **+12.9 over #1.** The model part gained about +4 held out
@@ -47,4 +48,4 @@ Organizer updates: llama405 is no longer a teacher (set it to 0); new award for 
 checkpoints in isolation (no reference models), entered by naming the submission in the writeup.
 
 The dashboard shows both "latest" and "best" private score. [AWARDS.md](AWARDS.md) records that the organizers rank
-teams by their best private score; [award-rules.md](award-rules.md) still lists this as an open question.
+teams by their best private score.

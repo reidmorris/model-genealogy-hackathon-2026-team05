@@ -3,8 +3,8 @@
 Not submitted on its own. It is part A of official entry 5
 ([award_ensemble_c2](../award_ensemble_c2/README.md), [docs/submissions.md](../../docs/submissions.md)).
 
-This is the simpler of the team's two award candidates. award-ensemble-c2 scores higher held out: 76.36 against
-71.6 here, by recipe group.
+This is the simpler of the team's two award candidates. award-ensemble-c2 scores higher held out, by recipe group:
+76.36 when this was written, and 76.47 for submission 5, against 71.6 here.
 
 ## Method
 
@@ -46,7 +46,8 @@ Prediction files are not committed, because the repo is public.
 
 ## Command
 
-Run on the laptop from the workspace root. The inputs are listed in [challenge/README.md](../../challenge/README.md).
+Run on the laptop from the research workspace root. Its `challenge/` folder holds the cached scores, which are not
+in this repo. The inputs are listed in [challenge/README.md](../../challenge/README.md).
 
 ```sh
 python challenge/build_isolated.py --students challenge/students.json --texts challenge/texts_sys.jsonl \
