@@ -3,7 +3,7 @@
 **Official entry: submission 5**, id `f731ead1-d9ad-4584-be09-bf634d50bb62`, submitted at 00:00 UTC. It scored
 **74.55 private** and 76.47 held out.
 
-The forecasts below build on entry 5. A teammate reports **74.03 private** for the forecast that scored 82.5 held out. The report does not give a submission ID or checksum for that forecast. [Team results](https://github.com/JohnHeibel/model-genealogy-hackathon-2026-team05/blob/f7390570b4ea5ec0f87489ed735ff51407a8bb4b/experiments/transfer/README.md#L69-L72)
+The forecasts below build on entry 5. A teammate reports **74.03 private** for the forecast that scored 82.5 held out. The report does not give a submission ID or checksum for that forecast. [Team results](../transfer/README.md#caveats)
 
 | File | Held out | Private | Status |
 | --- | --- | --- | --- |

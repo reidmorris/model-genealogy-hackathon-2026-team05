@@ -18,7 +18,13 @@ those scores into a probability per capability and teacher.
 | `transfer_blend.py` | dry runs of a model blended with a copied answer key, on public stand-ins |
 | `build_candidate2.py` | candidate 2 for all 43 students |
 | `build_isolated.py` | the award-eligible candidate: each private student predicted from itself alone |
-| `FINDINGS.md` | every method the team tested on 5 Dec and its results |
+| `tune_mapping.py` | chooses how probabilities are mapped before submission, by held-out dry runs |
+| `null_audit.py` | six null checks on the scores, over the 8 active teachers |
+| `contrast_stats.py` | john-4's robust per-token statistics and per-prompt ranks (`predict.py --stat`, `--agg`) |
+| `sibling_rules.py` | john-4's caps on `llama405` and `large3`, applied to a predictions file |
+| `build_forks.py`, `fork_stats.py` | john-4's fork-point scoring, a negative result |
+| `train_synth.py`, `eval_synth.py`, `nnls_synth.py` | john-5's synthetic students with known teachers: training, evaluation and a mixture decomposition |
+| `FINDINGS.md` | every method the team tested on 5 Dec and its results. john-4's and john-5's are in [docs/lit-review-plan.md](../docs/lit-review-plan.md). |
 | `ATTRIBUTION.md` | how well we attribute teachers vs capabilities (domains), held out on the public students |
 | `probe_scoring.py`, `probe_partial.py` → `probes.jsonl` | dry runs on the public students that map the scoring rule. `probe_scoring.py --predictions` dry-runs a predictions file. |
 
@@ -32,7 +38,7 @@ without `CUDA_VISIBLE_DEVICES`, and it never deletes checkpoints from the shared
 
 ```sh
 mkdir -p ~/agents/reid-1/runs && cd ~/agents/reid-1
-git clone -b reid-1/day-of-pipeline https://github.com/JohnHeibel/model-genealogy-hackathon-2026-team05.git repo
+git clone https://github.com/JohnHeibel/model-genealogy-hackathon-2026-team05.git repo
 cd repo && uv sync --locked --python 3.11
 ```
 
@@ -81,8 +87,8 @@ uv run --locked python challenge/probe_scoring.py --students challenge/students.
 ## Candidate 2
 
 It needs john-2's trace scores (`~/agents/john-2/runs/reason-all`), john-2's self-ID output
-(`~/agents/john-2/runs/selfid-all`), and john-4's `contrast_stats.py`. That file is in
-`~/agents/john-4/repo/challenge` and isn't committed yet.
+(`~/agents/john-2/runs/selfid-all`), and john-4's `contrast_stats.py`, which is in `challenge/`. On the day it was
+read from `~/agents/john-4/repo/challenge`.
 
 ```sh
 R=~/agents/reid-1/runs
@@ -90,7 +96,7 @@ uv run --locked --with scikit-learn python challenge/build_candidate2.py --stude
   --texts challenge/texts_sys.jsonl --scores <score-public and score-private npz files in one folder> \
   --trace-texts ~/agents/john-2/runs/reason-all/code/texts_reason.jsonl \
   --trace-scores ~/agents/john-2/runs/reason-all/scores --selfid ~/agents/john-2/runs/selfid-all \
-  --john4 ~/agents/john-4/repo/challenge --fallback $R/candidate-selfid-27/predictions.json --out $R/candidate2
+  --john4 challenge --fallback $R/candidate-selfid-27/predictions.json --out $R/candidate2
 ```
 
 ## Award-eligible candidate

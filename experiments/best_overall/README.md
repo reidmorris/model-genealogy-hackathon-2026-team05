@@ -4,11 +4,12 @@ The team's best private score. A human submitted it at 22:06 UTC: **private 82.7
 `0391b525-4bee-43c3-8dac-3084f360502d`.
 
 It uses references that the non-reference award excludes: own-base features, weight groups and twin copying. So it
-can't enter that award. The award entries are on branches `reid-1/award-ensemble-c2` and `reid-1/award-isolated-v3`.
+can't enter that award. The award entries are in
+[award_ensemble_c2](../award_ensemble_c2/README.md) and [award_isolated_v3](../award_isolated_v3/README.md).
 
 ## Current candidate
 
-The current forecast scores **80.048** on the local replay of the nine numeric public holdouts. Its private score is unknown. Official entry 2 remains the branch's verified private result at **82.727**.
+The current forecast scores **80.048** on the local replay of the nine numeric public holdouts. Its private score is unknown. Official entry 2 remains this model's only verified private result, at **82.727**.
 
 | Change from the previous candidate | Public replay, 9 | Mean over 7 distilled |
 | --- | ---: | ---: |
@@ -27,7 +28,7 @@ Against the previous production file, 104 probabilities changed across 12 of the
 
 ### Reproduce the current candidate
 
-Set `D` to the challenge data directory, `I` to the prompt-swap integration directory containing the three inputs below, `RUN` to a new output directory, and `AWARD` to a checkout of `reid-1/award-ensemble-c2` at `9cec5dc`. Use absolute paths for these variables. Run from the best-overall repository root.
+Set `D` to the challenge data directory, `I` to the prompt-swap integration directory containing the three inputs below, `RUN` to a new output directory, and `AWARD` to a checkout of this repository at `9cec5dc`. Use absolute paths for these variables. Run from the repository root.
 
 ```bash
 mkdir -p "$RUN"
@@ -113,7 +114,7 @@ python experiments/best_overall/evaluate_signatures.py --students "$STUDENTS" \
   --baseline "$RUN/overall_heldout_proxy.json" --candidate "$RUN/heldout.json"
 ```
 
-Use `--channels beam identity` or `--odds 2` on the held-out command to reproduce the ablations. The evaluator anchors per-student score changes to the archived official response for this branch. It reproduced all nine scores and the aggregate to within $10^{-10}$ on 96 distinct archived public forecasts in the validated score range. The live dry-run service could not be reached for the new candidate.
+Use `--channels beam identity` or `--odds 2` on the held-out command to reproduce the ablations. The evaluator anchors per-student score changes to the archived official response for entry 2. It reproduced all nine scores and the aggregate to within $10^{-10}$ on 96 distinct archived public forecasts in the validated score range. The live dry-run service could not be reached for the new candidate.
 
 The production SHA-256 is `49ff13c3fa3721617c1cbf322e2f32745883aad3232c2fd051e9f3bbdf55b521`. The numeric holdout SHA-256 is `1c006dba1d9103f5ec631805c6cf886b2df51415390b44395c3f5f29f5bd68a1`. To reproduce the committed Inkling marker panel from the two discovery checkpoints, run the following command and compare the files.
 

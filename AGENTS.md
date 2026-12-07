@@ -1,5 +1,8 @@
 # Agent protocol: team05 GPU server
 
+The hackathon ended on 5 Dec 2026. This file is kept as the protocol we worked under: its deadlines have passed,
+and the award summary below is as of 2:47 pm PT that day ([docs/AWARDS.md](docs/AWARDS.md) has the final state).
+
 Read this before touching the server. It applies to every agent (Claude, Codex,
 Cursor, anything else) and to humans. Several agents from several laptops share
 one Linux account on one machine, so nothing on the server tells us apart. Only

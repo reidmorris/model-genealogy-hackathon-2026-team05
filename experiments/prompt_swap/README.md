@@ -2,7 +2,7 @@
 
 This replay uses the target checkpoint's own likelihoods. The swap score asks how much more likely the same 96-character candidate answer is after its original question than after a source-matched wrong question. It covers eight teachers on 48 questions. The trace score compares the body of the candidates' reasoning traces on the same prompt, beginning at character 64. Maverick and Large3 have no trace evidence. For each weights-only target, a cell receives the weakest effect shared by four decoder views, or zero when they disagree.
 
-The team server already holds the frozen panel and per-target likelihood archives. Run from this branch's repository root. Set `RUN` to a writable output directory. The prepared evidence can be reused by either branch. Running a single target is also supported, for example by adding `--target 378bfb1c`. The replay checks the three text-bank hashes and the target identity in each evidence file.
+The team server already holds the frozen panel and per-target likelihood archives. Run from the repository root. Set `RUN` to a writable output directory. The best-overall and award candidates both reuse the prepared evidence. Running a single target is also supported, for example by adding `--target 378bfb1c`. The replay checks the three text-bank hashes and the target identity in each evidence file.
 
 ```sh
 mkdir -p "$RUN"

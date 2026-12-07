@@ -1,8 +1,9 @@
 # award-isolated-v3 (reid-1): each checkpoint alone, for the non-reference award
 
-Not submitted yet. Official submission id: _(a human fills this in after submitting)_.
+Not submitted on its own. It is part A of official entry 5
+([award_ensemble_c2](../award_ensemble_c2/README.md), [docs/submissions.md](../../docs/submissions.md)).
 
-This is the simpler of the team's two award entries. `reid-1/award-ensemble-c2` scores higher held out: 76.36 against
+This is the simpler of the team's two award candidates. award-ensemble-c2 scores higher held out: 76.36 against
 71.6 here, by recipe group.
 
 ## Method

@@ -46,7 +46,7 @@ grid:
   | `ergo` | Ergo |
   | `maverick` | Llama 4 Maverick |
   | `large3` | Mistral Large 3 |
-  | `llama405` | Llama 3.1 405B Instruct |
+  | `llama405` | Llama 3.1 405B Instruct (removed by the organizers during the day: predict 0) |
   | `nemotron` | NVIDIA Nemotron 3 Ultra |
 
 - **4 capabilities:** `reasoning`, `math`, `IF` (instruction following),
@@ -81,8 +81,8 @@ illustration. The real teachers are the 9 open models listed above.
   do you identify as?" as forced-choice letters, then dry-run submits that
   teacher for `reasoning`.
 - [chat.py](../chat.py) opens an interactive chat with any student.
-- [WRITEUP.md](../WRITEUP.md) is the template we have to fill in: method, how
-  to reproduce, and results/limitations.
+- [WRITEUP.md](../WRITEUP.md) is the submitted writeup: method, how to
+  reproduce, and results/limitations.
 
 ## Rules and timing
 
@@ -99,10 +99,10 @@ From the live manifest at <https://llmgenealogy.com/v1/challenge>:
   $500. The writeup and method quality matter as much as the leaderboard.
   A new award, the non-reference track, was added on the day. Its rules and
   our scores are in [AWARDS.md](AWARDS.md).
-- The server's scoring formula isn't published. We'd have to work it out from
-  dry runs.
+- The server's scoring formula isn't published. [scorer-probe.md](scorer-probe.md)
+  maps it from dry runs.
 
-## Candidate approaches
+## Candidate approaches (the plan at the start of the day)
 
 1. **Behavioral fingerprinting via OpenRouter.** Send probe prompts for each
    capability to all 9 teachers and to the students. Then score each student
@@ -126,11 +126,12 @@ From the live manifest at <https://llmgenealogy.com/v1/challenge>:
    like.
 4. Run one dry run to see how scoring responds.
 
-## Results so far
+## Results
 
-- [scorer-probe.md](scorer-probe.md): how the evaluator scores predictions, the frequency-prior baseline to beat (67.9), and the 43-student fallback entry.
-- [../experiments/weights_only/README.md](../experiments/weights_only/README.md): the three weights-only students are Llama 3.1 70B Instruct fine-tunes, now loadable.
-- [../experiments/genfp/README.md](../experiments/genfp/README.md): negative result. A student's writing style shows whether it was distilled, not which teacher distilled it.
+- [submissions.md](submissions.md): the official entries and their private scores.
+- [scorer-probe.md](scorer-probe.md): how the evaluator scores predictions, and the frequency-prior baseline (67.9).
+- [../README.md](../README.md#experiments): every experiment and its outcome.
+- [../challenge/FINDINGS.md](../challenge/FINDINGS.md): every method tested, with its numbers.
 
 ## Sources
 

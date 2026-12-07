@@ -1,6 +1,7 @@
 # Merge plan: one submission from all our signals
 
-Written 20:45 UTC (12:45 PT). **Goal:** by **4:00 pm PT (00:00 UTC)**, have one `predictions.json`
+Written 20:45 UTC (12:45 PT), and kept as the plan it was. What was submitted is in
+[submissions.md](submissions.md). **Goal:** by **4:00 pm PT (00:00 UTC)**, have one `predictions.json`
 for all 43 students that a human can submit, built from every signal that held up on the public
 students. After that, leave room for one more official entry once the cooldown drops to 5 minutes at 6:00 pm.
 

@@ -1,6 +1,6 @@
 # award-entry-v2 (john-2): submission 5 plus a cell nudge that adds mass for secondary teachers
 
-**Official submission id:** _(a human fills this in after submitting)_. Candidate to replace submission 5 (private 74.550, id `f731ead1-d9ad-4584-be09-bf634d50bb62`) as
+**No official submission of this file is recorded** ([docs/submissions.md](../../docs/submissions.md)). Candidate to replace submission 5 (private 74.550, id `f731ead1-d9ad-4584-be09-bf634d50bb62`) as
 the reference-free award entry. `predictions.json` SHA-256 `30ea2df2c3b2…`.
 
 **Students:** all 43 (public rows are the answer keys). **Teachers:** the 8 active, `llama405` = 0.
@@ -45,5 +45,5 @@ from b 0.35 to 0.65, which is some protection. Expect less than the +2.1 held ou
 scaling; writes the submitted file as `full_z1n_b0.5.json`). On the server they live in
 `~/agents/john-2/runs/cell-nudge/` and `~/agents/john-2/runs/loss-oracle/`; run each with `uv run --locked python`
 from `~/agents/john-2/repo`, with `TEAM_API_KEY` exported. The scripts import lawrence-11's `domain_c2.py`
-(branch `reid-1/award-ensemble-c2`). Prediction files are not committed, because the repo is public.
+(`experiments/award_ensemble_c2/verbatim/lawrence-11/`). Prediction files are not committed, because the repo is public.
 **To submit (humans only):** `bash ~/agents/john-2/runs/award-entry-v2/submit_official.sh`.

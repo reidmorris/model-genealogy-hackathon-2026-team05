@@ -1,5 +1,8 @@
 # Award rules and what they rule out (organizer updates, Dec 5, read this)
 
+Written at 2:47 pm PT on 5 Dec, after the first two official entries. [AWARDS.md](AWARDS.md) records henry's
+Discord answers and where we ended up: official entry 5 is our award entry.
+
 ## What the organizers said
 
 1. **llama405 is no longer a teacher** (not on OpenRouter). Predict 0 for it everywhere.
@@ -9,6 +12,9 @@
 3. **References (henry):** a reference model is allowed only if it "can be reasonably chosen without privileged
    information about the training process of the student", and it **cannot have the exact same weight config and
    implementation as the student**: "for real-world use we want the method to transfer to new model releases".
+   henry's Discord answer at 2:04 pm PT is stricter: only models you derive from the same student, and no other
+   students ([AWARDS.md](AWARDS.md#the-new-awards-reference-rule)). The two differ on a fixed reference of a
+   different architecture, which this file lists as allowed below.
 
 ## What that rules out, for the award entry
 
@@ -19,7 +25,7 @@
 | Weight differences against the base (weight groups) | Base, same config | john-3 / shamith-1 groups |
 | **Twin copying** (pulling a private student toward a public sibling's answer key) | Uses the groups above, and it copies how the benchmark was built rather than detecting distillation | submission 2 |
 
-**Neither official submission so far qualifies.** #1 (69.8) and #2 (82.7) both use base-subtracted features, and #2's
+**Neither of the first two official submissions qualifies.** #1 (69.8) and #2 (82.7) both use base-subtracted features, and #2's
 gain over #1 is mostly twin copying (copying a twin's key scored 94-99 on public stand-ins).
 
 ## What is allowed
@@ -55,4 +61,5 @@ the prior on 8 of 9 students ([experiments/prior_nudge/README.md](../experiments
 
 1. Can the method be trained on the public students' answer keys?
 2. Does a different size of the same family count as a different config (e.g. Gemma 31B base for Gemma 12B students)?
-3. Is the ranking by our latest submission or our best? If latest, resubmit the best file last.
+3. Is the ranking by our latest submission or our best? Answered: the organizers rank teams by their best private
+   score ([AWARDS.md](AWARDS.md)).
