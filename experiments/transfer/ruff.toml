@@ -1,0 +1,5 @@
+extend = "../../pyproject.toml"
+line-length = 120
+
+[lint]
+ignore = ["E501"]
