@@ -17,12 +17,9 @@ from challenge.experiments2 import soften  # noqa: E402
 from challenge.predict import (  # noqa: E402
     CAPS,
     SELFID_DISTINCT,
-    SELFID_NAMES,
-    TEACHERS,
-    grid,
-    labels,
     metrics,
 )
+from challenge.predict import SELFID_NAMES as ACTIVE_SELFID_NAMES  # noqa: E402
 from experiments.matched_trace.matched_trace import (  # noqa: E402
     PAIR,
     Scores,
@@ -33,6 +30,46 @@ from experiments.matched_trace.matched_trace import (  # noqa: E402
     rank_teachers,
     read_math_pairs,
 )
+
+# The cached forecasts this script replays (out_exp2b, out_candidate2) were written
+# before llama405 was dropped from challenge.predict, so their grids have nine teacher
+# columns in this order. Reading them with the current eight-teacher list would label
+# llama405's column as nemotron.
+TEACHERS = [
+    "large",
+    "beam",
+    "inkling",
+    "muse",
+    "ergo",
+    "maverick",
+    "large3",
+    "llama405",
+    "nemotron",
+]
+SELFID_NAMES = {
+    **ACTIVE_SELFID_NAMES,
+    "Meta": ("muse", "maverick", "llama405"),
+    "Llama": ("maverick", "llama405"),
+    "LLaMA": ("maverick", "llama405"),
+}
+
+
+def grid(p: np.ndarray) -> dict:
+    """[C, T] probabilities -> {capability: {teacher: p}}, over the nine teachers."""
+    if p.shape != (len(CAPS), len(TEACHERS)):
+        raise ValueError(
+            f"Expected a {len(CAPS)} x {len(TEACHERS)} grid, got {p.shape}"
+        )
+    return {
+        c: {t: round(float(p[ci, ti]), 4) for ti, t in enumerate(TEACHERS)}
+        for ci, c in enumerate(CAPS)
+    }
+
+
+def labels(student: dict) -> np.ndarray | None:
+    if "labels" not in student:
+        return None
+    return np.array([[student["labels"][c][t] for t in TEACHERS] for c in CAPS], float)
 
 
 def read_json(path: Path):
@@ -352,7 +389,7 @@ def evaluate(data: Path, out: Path, candidate: Path | None) -> None:
             record = body[s["repo"]]
             p = array_grid(record)
             if (
-                p.shape != (4, 9)
+                p.shape != (len(CAPS), len(TEACHERS))
                 or not np.isfinite(p).all()
                 or (p < 0).any()
                 or (p > 1).any()

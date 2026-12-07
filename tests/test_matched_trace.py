@@ -8,7 +8,7 @@ from pathlib import Path
 import numpy as np
 from tokenizers import Tokenizer, models, pre_tokenizers
 
-from experiments.matched_trace.evaluate import update_pair
+from experiments.matched_trace.evaluate import TEACHERS, grid, update_pair
 from experiments.matched_trace.matched_trace import Scores, compare, make_forks
 
 
@@ -74,6 +74,16 @@ class MatchedTraceTest(unittest.TestCase):
                 right, left = update_pair(beam, large, 0.1, 0.8)
                 self.assertAlmostEqual(new_l, left, places=4)
                 self.assertAlmostEqual(new_b, right, places=4)
+
+    def test_cached_grids_are_read_with_the_nine_teacher_layout(self):
+        # The replayed forecasts predate llama405's removal (see evaluate.TEACHERS).
+        p = np.arange(36, dtype=float).reshape(4, 9) / 100
+        body = grid(p)
+        self.assertEqual(list(body["math"]), TEACHERS)
+        self.assertEqual(body["reasoning"]["llama405"], 0.07)
+        self.assertEqual(body["reasoning"]["nemotron"], 0.08)
+        with self.assertRaisesRegex(ValueError, "Expected a 4 x 9 grid"):
+            grid(p[:, :8])
 
 
 if __name__ == "__main__":

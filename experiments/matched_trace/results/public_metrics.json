@@ -2,6 +2,8 @@
   "students": 6,
   "distinct_binary_recipes": 4,
   "all_trace_teachers_correct": 4,
+  "baseline_nine_teacher_math_correct": 3,
+  "adjusted_nine_teacher_math_correct": 6,
   "fork_correct": 6,
   "whole_trace_correct": 3,
   "first_token_correct": 5,
