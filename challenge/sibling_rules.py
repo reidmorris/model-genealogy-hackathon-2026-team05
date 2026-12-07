@@ -71,7 +71,11 @@ def main() -> None:
             if any(isinstance(v, dict) for v in row.values()):
                 continue  # answer key with token amounts
             p = {t: float(row.get(t, 0.0)) for t in row}
-            if "R1" in rules and p.get("llama405", 0) > a.cap and p.get("llama405", 0) < p.get("maverick", 0) + a.margin:
+            if (
+                "R1" in rules
+                and p.get("llama405", 0) > a.cap
+                and p.get("llama405", 0) < p.get("maverick", 0) + a.margin
+            ):
                 row["llama405"], n["R1"] = a.cap, n["R1"] + 1
             if "R2" in rules and p.get("large3", 0) > a.cap and p.get("large3", 0) <= p.get("large", 0):
                 row["large3"], n["R2"] = a.cap, n["R2"] + 1

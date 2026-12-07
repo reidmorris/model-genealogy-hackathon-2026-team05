@@ -67,7 +67,7 @@ From the team repository, set `DATA` to the existing challenge data directory. I
 RUN=experiments/matched_trace
 python "$RUN/evaluate.py" --data "$DATA" --out "$RUN/results"
 python "$RUN/plot.py" "$RUN/results"
-python -m unittest discover -s "$RUN"
+python -m unittest tests.test_matched_trace
 ```
 
 To rebuild the complete draft from cached private scores, add `--candidate "$DATA/out_candidate2/predictions.json"` to the evaluation command. The input file's SHA-256 begins with `e3109f74c5fb1de5`. The reasoning-text file's SHA-256 begins with `036de853caa25746`. Public-only and full-batch runs produced byte-identical public forecasts, metrics and per-student results.

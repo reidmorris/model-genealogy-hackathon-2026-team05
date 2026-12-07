@@ -9,7 +9,9 @@ import matplotlib  # ty: ignore[import-not-found]
 matplotlib.use("Agg")
 import matplotlib.pyplot as plt  # noqa: E402  # ty: ignore[import-not-found]
 from matplotlib.lines import Line2D  # noqa: E402  # ty: ignore[import-not-found]
-from matplotlib.ticker import MultipleLocator  # noqa: E402  # ty: ignore[import-not-found]
+from matplotlib.ticker import (  # noqa: E402  # ty: ignore[import-not-found]
+    MultipleLocator,
+)
 
 
 def plot(directory: Path) -> None:

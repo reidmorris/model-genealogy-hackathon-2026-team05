@@ -112,15 +112,18 @@ def main() -> None:
         sib[s[:6]] = {}
         for x, y in SIB:
             for c in range(len(CAPS)):
-                v = np.r_[f[(A_i == TEACHERS.index(x)) & (B_i == TEACHERS.index(y)) & (C_i == c)],
-                          -f[(A_i == TEACHERS.index(y)) & (B_i == TEACHERS.index(x)) & (C_i == c)]]
+                v = np.r_[
+                    f[(A_i == TEACHERS.index(x)) & (B_i == TEACHERS.index(y)) & (C_i == c)],
+                    -f[(A_i == TEACHERS.index(y)) & (B_i == TEACHERS.index(x)) & (C_i == c)],
+                ]
                 v = np.clip(v[np.isfinite(v)], -3, 3)
                 t = v.mean() / (v.std(ddof=1) / np.sqrt(len(v))) if len(v) > 2 else np.nan
                 sib[s[:6]][f"{x}>{y}|{CAPS[c]}"] = (round(float(v.mean()), 3), round(float(t), 2), len(v))
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "results.json").write_text(json.dumps(dict(metrics=res, sibling=sib), indent=1))
-    np.savez_compressed(out / "features.npz", **{f"{k}|{s}": v for k, G in feats.items() for s, v in G.items()})
+    arrays = {f"{k}|{s}": v for k, G in feats.items() for s, v in G.items()}
+    np.savez_compressed(out / "features.npz", **arrays)  # ty: ignore[invalid-argument-type]
     print(json.dumps(res, indent=1))
     for s, d in sib.items():
         lab_s = next((students[k]["labels"] for k in students if k.startswith(s)), None)

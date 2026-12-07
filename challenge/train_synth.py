@@ -1,6 +1,6 @@
-"""john-5 synth-students: LoRA-distil the g12 base (1332faaf) on KNOWN teacher mixes of challenge/texts_sys.jsonl answers,
-then score every teacher text under each synthetic student and under the base (in-process; LoRA B=0 is exactly the base),
-in score.py's npz format, so contrast_stats logic can be run on held-out prompts only.
+"""john-5 synth-students: LoRA-distil the g12 base (1332faaf) on KNOWN teacher mixes of challenge/texts_sys.jsonl
+answers, then score every teacher text under each synthetic student and under the base (in-process; LoRA B=0 is exactly
+the base), in score.py's npz format, so contrast_stats logic can be run on held-out prompts only.
 
 Split: per capability, the 100 prompt_ids are shuffled with seed 0; the first 50 are TRAIN, the other 50 HELD-OUT.
 Training text = exactly what score.py scores (student chat template, system + user, assistant prefix, answer; tool-call
@@ -220,10 +220,23 @@ def main():
         ntok = sum(int((e[1] != -100).sum()) for e in ex)
         print(f"{s}: {len(ex)} train answers, {ntok} answer tokens, spec {SPECS[s]}", flush=True)
         hist, dt = train(model, mods, params, ex, a, seed=1)
-        torch.save({n: (m.lora_A.detach().cpu(), m.lora_B.detach().cpu()) for n, m in mods.items()},
-                   out / "adapters" / f"{s}.pt")
-        info = dict(student=s, spec=SPECS[s], n_train=len(ex), answer_tokens=ntok, loss=hist, train_s=round(dt),
-                    epochs=a.epochs, lr=a.lr, r=a.r, alpha=a.alpha, accum=a.accum)
+        torch.save(
+            {n: (m.lora_A.detach().cpu(), m.lora_B.detach().cpu()) for n, m in mods.items()},
+            out / "adapters" / f"{s}.pt",
+        )
+        info = dict(
+            student=s,
+            spec=SPECS[s],
+            n_train=len(ex),
+            answer_tokens=ntok,
+            loss=hist,
+            train_s=round(dt),
+            epochs=a.epochs,
+            lr=a.lr,
+            r=a.r,
+            alpha=a.alpha,
+            accum=a.accum,
+        )
         if not a.no_score:
             score_all(model, tok, texts, out / "scores" / f"{s}.npz")
         with open(out / "train_log.jsonl", "a") as f:

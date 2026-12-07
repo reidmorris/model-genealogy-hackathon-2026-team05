@@ -76,8 +76,16 @@ def main():
             for v, X in G.items():
                 res[f"{s}|{split}|{v}"] = X.round(2).tolist()
                 top = [TEACHERS[int(np.argmax(X[c]))] for c in range(len(CAPS))]
-                rows.append(dict(student=s, split=split, variant=v, cell_auc=auc(X, y),
-                                 top1_ok=int(sum(y[c, TEACHERS.index(top[c])] for c in range(len(CAPS)))), top=top))
+                rows.append(
+                    dict(
+                        student=s,
+                        split=split,
+                        variant=v,
+                        cell_auc=auc(X, y),
+                        top1_ok=int(sum(y[c, TEACHERS.index(top[c])] for c in range(len(CAPS)))),
+                        top=top,
+                    )
+                )
     # (a) centred on the other synthetic students (removes the generic "any SFT on these texts" shift), held-out only
     have = [s for s in SPECS if (sc / f"{s}.npz").exists()]
     sub = [t for i, t in enumerate(texts) if held[i]]
@@ -91,9 +99,14 @@ def main():
     PT = {s: CS.per_text(sc / f"{s}.npz", base, huids) for s in have}
     for s in have:
         # peers: single-teacher synthetic students sharing no teacher (or sibling) with s
-        fam = lambda q: {x for ts in SPECS[q].values() for x in ts} | {SIB.get(x) for ts in SPECS[q].values() for x in ts}
-        peers = [q for q in have if q != s and len({x for ts in SPECS[q].values() for x in ts}) == 1
-                 and not (fam(q) & fam(s)) - {None}]
+        def fam(q: str) -> set:
+            return {x for ts in SPECS[q].values() for x in ts} | {SIB.get(x) for ts in SPECS[q].values() for x in ts}
+
+        peers = [
+            q
+            for q in have
+            if q != s and len({x for ts in SPECS[q].values() for x in ts}) == 1 and not (fam(q) & fam(s)) - {None}
+        ]
         if not peers:
             continue
         y = labels_of(SPECS[s])
@@ -104,8 +117,16 @@ def main():
             res[f"{s}|heldout|{st}/{h}-sync"] = X.round(2).tolist()
             res[f"{s}|peers"] = peers
             top = [TEACHERS[int(np.argmax(X[c]))] for c in range(len(CAPS))]
-            rows.append(dict(student=s, split="heldout", variant=f"{st}/{h}-sync", cell_auc=auc(X, y),
-                             top1_ok=int(sum(y[c, TEACHERS.index(top[c])] for c in range(len(CAPS)))), top=top))
+            rows.append(
+                dict(
+                    student=s,
+                    split="heldout",
+                    variant=f"{st}/{h}-sync",
+                    cell_auc=auc(X, y),
+                    top1_ok=int(sum(y[c, TEACHERS.index(top[c])] for c in range(len(CAPS)))),
+                    top=top,
+                )
+            )
     # (a2) practical centring: minus the mean D of the whole single-teacher synthetic panel (leave-self-out); this is
     # what can be applied to a real student, whose teachers are unknown
     S_ = json.loads(Path(a.students_json).read_text())["students"]
@@ -114,8 +135,10 @@ def main():
     tg = {s: (PT[s], labels_of(SPECS[s])) for s in have}
     for key in ("378bfb1c", "d0f25bd6"):
         if (rs_ / f"{key}.npz").exists():
-            tg["real:" + key] = (CS.per_text(rs_ / f"{key}.npz", base, huids),
-                                 np.array([[S_[key]["labels"][c][t] for t in TEACHERS] for c in CAPS], float))
+            tg["real:" + key] = (
+                CS.per_text(rs_ / f"{key}.npz", base, huids),
+                np.array([[S_[key]["labels"][c][t] for t in TEACHERS] for c in CAPS], float),
+            )
     for s, (P, y) in tg.items():
         peers = [q for q in panel if q != s]
         if len(peers) < 3:
@@ -126,11 +149,23 @@ def main():
             X = CS.aggregate(v, cap_i, t_i, byp, h)
             res[f"{s}|heldout|{st}/{h}-panel"] = X.round(2).tolist()
             top = [TEACHERS[int(np.argmax(X[c]))] for c in range(len(CAPS))]
-            rows.append(dict(student=s, split="heldout", variant=f"{st}/{h}-panel", cell_auc=auc(X, y),
-                             top1_ok=int(sum(y[c, TEACHERS.index(top[c])] for c in range(len(CAPS)))), top=top))
+            rows.append(
+                dict(
+                    student=s,
+                    split="heldout",
+                    variant=f"{st}/{h}-panel",
+                    cell_auc=auc(X, y),
+                    top1_ok=int(sum(y[c, TEACHERS.index(top[c])] for c in range(len(CAPS)))),
+                    top=top,
+                )
+            )
     # (b) direct sibling contrast: D = lp_A - lp_B (base cancels); positive z for teacher t = A prefers t's texts more
-    for A, B in (("S1_large", "S2_large3"), ("S3_maverick", "S4_llama405"), ("S6_large_large3", "S1_large"),
-                 ("S6_large_large3", "S2_large3")):
+    for A, B in (
+        ("S1_large", "S2_large3"),
+        ("S3_maverick", "S4_llama405"),
+        ("S6_large_large3", "S1_large"),
+        ("S6_large_large3", "S2_large3"),
+    ):
         if A in have and B in have:
             P = CS.per_text(sc / f"{A}.npz", sc / f"{B}.npz", huids)
             for st, h in (("clip", "z"), ("clip", "rank"), ("sign", "z"), ("full", "z")):
@@ -148,18 +183,30 @@ def main():
             for v, X in G.items():
                 res[f"real:{k}|{split}|{v}"] = X.round(2).tolist()
                 top = [TEACHERS[int(np.argmax(X[c]))] for c in range(len(CAPS))]
-                rows.append(dict(student="real:" + k, split=split, variant=v, cell_auc=auc(X, y),
-                                 top1_ok=int(sum(y[c, TEACHERS.index(top[c])] for c in range(len(CAPS)))), top=top))
+                rows.append(
+                    dict(
+                        student="real:" + k,
+                        split=split,
+                        variant=v,
+                        cell_auc=auc(X, y),
+                        top1_ok=int(sum(y[c, TEACHERS.index(top[c])] for c in range(len(CAPS)))),
+                        top=top,
+                    )
+                )
     (run / "eval.json").write_text(json.dumps(dict(rows=rows, grids=res), indent=1))
     print(f"{'student':<18}{'split':<8}{'variant':<10} cellAUC top1ok  top teacher per cap {CAPS}")
     for r in rows:
-        print(f"{r['student']:<18}{r['split']:<8}{r['variant']:<10} {r['cell_auc']:.3f}   {r['top1_ok']}/4   {r['top']}")
+        print(
+            f"{r['student']:<18}{r['split']:<8}{r['variant']:<10} {r['cell_auc']:.3f}   {r['top1_ok']}/4   {r['top']}"
+        )
     print("\nheld-out z grids (rows = caps, cols =", TEACHERS, ")")
     for k, X in res.items():
         if k.endswith("|peers"):
             print(k, X)
             continue
-        if "|heldout|" in k and (k.split("|")[2] in ("clip/rank", "sign/z", "clip/z-sync", "clip/rank-panel") or k.startswith("pair:")):
+        if "|heldout|" in k and (
+            k.split("|")[2] in ("clip/rank", "sign/z", "clip/z-sync", "clip/rank-panel") or k.startswith("pair:")
+        ):
             print(k)
             for c, row in zip(CAPS, X):
                 print(f"  {c:<10}" + " ".join(f"{v:6.1f}" for v in row))

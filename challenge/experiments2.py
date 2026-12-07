@@ -86,7 +86,7 @@ def cell_stats(
             X[key] = np.array([sc.get(u, np.nan) for u in uids])
     D = {}
     if stat != "prefix":
-        from contrast_stats import STATS, per_text  # ty: ignore[import-not-found]  # john-4
+        from contrast_stats import STATS, per_text  # john-4
 
         assert len(dirs) == 1, "john-4's statistics read one scores folder"
         for s, e in students.items():

@@ -33,7 +33,7 @@ def words(s: str) -> list[str]:
 
 
 def forks(a: str, b: str, max_ctx: int, min_ctx: int, max_span: int, k: int):
-    wa, wb = words(a[:max_ctx + 200]), words(b[:max_ctx + 200])
+    wa, wb = words(a[: max_ctx + 200]), words(b[: max_ctx + 200])
     sm = SequenceMatcher(None, [w.strip() for w in wa], [w.strip() for w in wb], autojunk=False)
     out = []
     for op, i1, i2, j1, j2 in sm.get_opcodes():

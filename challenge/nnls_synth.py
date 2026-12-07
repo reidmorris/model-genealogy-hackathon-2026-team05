@@ -14,7 +14,7 @@ import sys
 from pathlib import Path
 
 import numpy as np
-from scipy.optimize import nnls
+from scipy.optimize import nnls  # ty: ignore[import-not-found]
 
 sys.path.insert(0, str(Path(__file__).resolve().parent))
 import contrast_stats as CS  # noqa: E402
@@ -59,8 +59,11 @@ def main():
             single[ts.pop()] = cen(CS.per_text(sc / f"{s}.npz", sc / "1332faaf.npz", uids)[:, k])
     panel = [t for t in TEACHERS if t in single]
     print("panel:", panel)
-    targets = {s: (sc / f"{s}.npz", sc / "1332faaf.npz", {c: set(v) for c, v in SPECS[s].items()})
-               for s in SPECS if (sc / f"{s}.npz").exists()}
+    targets = {
+        s: (sc / f"{s}.npz", sc / "1332faaf.npz", {c: set(v) for c, v in SPECS[s].items()})
+        for s in SPECS
+        if (sc / f"{s}.npz").exists()
+    }
     S = json.loads(Path(a.students_json).read_text())["students"]
     rs = Path(a.real_scores)
     for key in ("378bfb1c", "d0f25bd6"):
@@ -81,8 +84,10 @@ def main():
             out[name][c] = dict(zip(pan, w.round(3).tolist()), r2=round(float(r2), 3))
             top = pan[int(np.argmax(w))]
             line.append(f"{c}:{top}{'+' if top in lab[c] else '-'}")
-            print(f"{name:<18}{c:<10} true={sorted(lab[c])} R2={r2:.2f}  " +
-                  " ".join(f"{t}={x:.2f}" for t, x in zip(pan, w) if x > 0.005))
+            print(
+                f"{name:<18}{c:<10} true={sorted(lab[c])} R2={r2:.2f}  "
+                + " ".join(f"{t}={x:.2f}" for t, x in zip(pan, w) if x > 0.005)
+            )
         print(f"{name:<18}TOP1 " + "  ".join(line) + "\n")
     (run / f"nnls_{a.stat}{'_centred' if a.center else ''}.json").write_text(json.dumps(out, indent=1))
 

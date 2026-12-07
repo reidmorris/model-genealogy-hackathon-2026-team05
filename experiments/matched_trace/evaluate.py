@@ -11,16 +11,6 @@ from itertools import combinations
 from pathlib import Path
 
 import numpy as np
-from matched_trace import (
-    PAIR,
-    Scores,
-    compare,
-    family_tokenizer,
-    make_forks,
-    prompt_bootstrap,
-    rank_teachers,
-    read_math_pairs,
-)
 
 sys.path.insert(0, str(Path(__file__).resolve().parents[2]))
 from challenge.experiments2 import soften  # noqa: E402
@@ -32,6 +22,16 @@ from challenge.predict import (  # noqa: E402
     grid,
     labels,
     metrics,
+)
+from experiments.matched_trace.matched_trace import (  # noqa: E402
+    PAIR,
+    Scores,
+    compare,
+    family_tokenizer,
+    make_forks,
+    prompt_bootstrap,
+    rank_teachers,
+    read_math_pairs,
 )
 
 

@@ -174,7 +174,8 @@ def main() -> None:
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
     (out / "results.json").write_text(json.dumps(dict(labelled=sorted(lab), scored=sorted(PT), results=res), indent=1))
-    np.savez_compressed(out / "features.npz", **{f"{k}|{s}": v for k, F in feats.items() for s, v in F.items()})
+    arrays = {f"{k}|{s}": v for k, F in feats.items() for s, v in F.items()}
+    np.savez_compressed(out / "features.npz", **arrays)  # ty: ignore[invalid-argument-type]
     print(f"labelled distilled: {sorted(lab)}; scored non-base: {len(PT)}")
     print(f"{'variant':<12} cellAUC  stuAUC  teachAUC top1")
     for r in res:

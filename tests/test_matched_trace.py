@@ -6,9 +6,10 @@ import unittest
 from pathlib import Path
 
 import numpy as np
-from evaluate import update_pair
-from matched_trace import Scores, compare, make_forks
 from tokenizers import Tokenizer, models, pre_tokenizers
+
+from experiments.matched_trace.evaluate import update_pair
+from experiments.matched_trace.matched_trace import Scores, compare, make_forks
 
 
 class MatchedTraceTest(unittest.TestCase):
