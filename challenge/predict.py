@@ -62,6 +62,8 @@ def features(
     L: int,
     channel: str | None,
     center_students: bool = False,
+    stat: str = "prefix",
+    agg: str = "mean",
 ):
     """{s: {"m": [C,T], "se": [C,T], "n": [C,T]}} for every scored student."""
     active = set(TEACHERS)
@@ -85,7 +87,12 @@ def features(
         if s not in X:
             continue
         base = e.get("base")
-        if base and base in X:
+        if base and base in X and stat != "prefix" and base != s:
+            # john-4: a robust per-token statistic of (student - base) instead of the prefix mean (contrast_stats.py)
+            from contrast_stats import STATS, per_text
+
+            D[s] = per_text(scores_dir / f"{s}.npz", scores_dir / f"{base}.npz", uids)[:, STATS.index(stat)]
+        elif base and base in X:
             D[s] = X[s] - X[base]
         else:
             peers = [p for p in fam_members[e["family"]] if p in X]
@@ -113,8 +120,15 @@ def features(
             by_p.setdefault(p, []).append(i)
         for idx in by_p.values():
             v = d[idx]
-            if np.isfinite(v).sum() >= 2:
-                delta[idx] = v - np.nanmean(v)
+            ok = np.isfinite(v)
+            if ok.sum() >= 2:
+                if agg == "rank" and not (base and base == s):
+                    # john-4: per-prompt rank of each teacher, scaled to [-0.5, 0.5] (Rawat et al. 2026 per-sample rule)
+                    r = np.full(len(v), np.nan)
+                    r[ok] = np.argsort(np.argsort(v[ok])) / (ok.sum() - 1) - 0.5
+                    delta[idx] = r
+                else:
+                    delta[idx] = v - np.nanmean(v)
         m = np.full((len(CAPS), len(TEACHERS)), np.nan)
         se = np.full_like(m, np.nan)
         n = np.zeros_like(m)
@@ -284,6 +298,19 @@ def main() -> None:
         "(leak-free: each held-out fold refits the stats on the training students only)",
     )
     ap.add_argument("--channel", default=None)
+    ap.add_argument(
+        "--stat",
+        choices=["prefix", "full", "sign", "clip", "hard"],
+        default="prefix",
+        help="per-text statistic of (student - base): prefix = mean per character of the first L characters "
+        "(default); the others are john-4's robust statistics from contrast_stats.py",
+    )
+    ap.add_argument(
+        "--agg",
+        choices=["mean", "rank"],
+        default="mean",
+        help="mean: centre over the teachers per prompt (default); rank: per-prompt rank of each teacher",
+    )
     ap.add_argument("--C", type=float, default=1.0)
     ap.add_argument(
         "--unscored-prior",
@@ -318,7 +345,7 @@ def main() -> None:
     S = json.loads(Path(a.students).read_text())
     students, refs = S["students"], S.get("references", {})
     texts = [json.loads(line) for line in Path(a.texts).read_text().splitlines() if line.strip()]
-    F = features(students, refs, texts, Path(a.scores), a.L, a.channel, a.center_students)
+    F = features(students, refs, texts, Path(a.scores), a.L, a.channel, a.center_students, a.stat, a.agg)
     out = Path(a.out)
     out.mkdir(parents=True, exist_ok=True)
 
