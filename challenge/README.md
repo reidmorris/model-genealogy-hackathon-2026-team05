@@ -84,6 +84,9 @@ uv run --locked python challenge/probe_scoring.py --students challenge/students.
 `--prior` adds the leave-one-out teacher frequency as a feature. `--selfid ~/agents/john-2/runs/lens-selfid
 --selfid-mode top` adds john-2's self-identification score; students without its output get 0.
 
+`--stat clip --agg rank` switches to john-4's statistics. The numbers reported for them predate `--null-norm`,
+which is on by default, so add `--null-norm none` to match that setting.
+
 ## Candidate 2
 
 It needs john-2's trace scores (`~/agents/john-2/runs/reason-all`), john-2's self-ID output

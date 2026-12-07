@@ -187,7 +187,7 @@ These come from search summaries and weren't fully opened.
 ## 5. Card 1 result (john-4, 21:00–21:07 UTC, CPU only)
 
 Run: `~/agents/john-4/runs/contrast-stats/` (README, logged). Code: `challenge/contrast_stats.py` and
-`predict.py --stat/--agg` in `~/agents/john-4/repo`, uncommitted.
+`predict.py --stat/--agg` (on the day in `~/agents/john-4/repo`, uncommitted; now in `challenge/`).
 
 - **Answers:** robust statistics beat the current feature (raw cell AUC 0.65 → 0.69–0.70). In the full
   held-out predictor, `--stat clip --agg rank` scores **71.65 vs 70.85** (9 public) and 71.2 vs 69.8 (6
